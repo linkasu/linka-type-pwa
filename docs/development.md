@@ -1,7 +1,7 @@
 # Development
 
 ## Requirements
-- Node.js 18+
+- Node.js 22.12+ (see `.nvmrc`)
 - npm, pnpm, yarn, or bun
 
 ## Install

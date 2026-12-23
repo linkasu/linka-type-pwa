@@ -2,7 +2,7 @@
 
 ## Preconditions
 
-- Node.js 20+
+- Node.js 22.12+ (see `.nvmrc`)
 - `npm install` completed
 - For UI e2e: Playwright browser installed (`npx playwright install chromium`)
 
@@ -14,6 +14,10 @@ npm run test:unit
 npm run test:main
 npm run test:e2e:electron
 ```
+
+## Translation checks
+
+Run `npx vitest run tests/unit/i18n.spec.ts` to check language switching, saved preferences, named substitutions and Russian fallback with the renderer’s locale files.
 
 ## Full local verification
 
