@@ -33,7 +33,6 @@ jobs:
       YC_FOLDER_ID: ${{ secrets.YC_FOLDER_ID }}
       YC_REGISTRY_ID: ${{ secrets.YC_REGISTRY_ID }}
       YC_CONTAINER_NAME: ${{ secrets.YC_CONTAINER_NAME }}
-      YC_SERVICE_ACCOUNT_ID: ${{ secrets.YC_SERVICE_ACCOUNT_ID }}
       YC_IMAGE_NAME: ${{ vars.YC_IMAGE_NAME || 'linka-type-pwa-v2' }}
       YC_SA_KEY_JSON: ${{ secrets.YC_SA_KEY_JSON }}
       API_BASE_URL: ${{ secrets.API_BASE_URL }}
@@ -78,6 +77,9 @@ jobs:
           docker push "cr.yandex/${YC_REGISTRY_ID}/${YC_IMAGE_NAME}:latest"
 
       - name: Deploy new revision
+        env:
+          # yc interprets YC_SERVICE_ACCOUNT_ID as an impersonation request.
+          CONTAINER_SERVICE_ACCOUNT_ID: ${{ secrets.YC_SERVICE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
           yc serverless container revision deploy \
@@ -87,7 +89,7 @@ jobs:
             --memory 512M \
             --execution-timeout 60s \
             --concurrency 4 \
-            --service-account-id "${YC_SERVICE_ACCOUNT_ID}" \
+            --service-account-id "${CONTAINER_SERVICE_ACCOUNT_ID}" \
             --environment API_BASE_URL="${API_BASE_URL}" \
             --environment FIREBASE_API_KEY="${FIREBASE_API_KEY}" \
             --environment FIREBASE_AUTH_DOMAIN="${FIREBASE_AUTH_DOMAIN}" \
